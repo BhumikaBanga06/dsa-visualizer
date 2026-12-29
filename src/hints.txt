@@ -1,0 +1,66 @@
+product-of-array-except-self|What lies left and right of i?|Multiply all others for each i. O(n²)|Prefix product pass, then suffix product pass. O(n)
+valid-sudoku|A digit belongs to one row, column and box.|Rescan row, column and box for every cell.|One set each per row, column, box (r//3, c//3). One pass.
+majority-element|It outnumbers everyone else combined.|Count each value by rescanning. O(n²)|Boyer–Moore: keep a candidate and a counter. O(n), O(1)
+pascals-triangle|Each inside cell comes from two above.|Compute every cell with factorials.|Build each row by adding neighbours of the previous row.
+missing-number|You know what 0..n should add up to.|Search the array for each of 0..n. O(n²)|Expected sum n(n+1)/2 minus actual sum. O(n)
+set-matrix-zeroes|Mark first, zero later.|Copy the matrix, zero rows and columns in the copy.|Use first row and column as markers, with a flag for each. O(1) space
+rotate-image|Rotation is two simple flips.|Write into a second matrix. O(n²) space|Transpose, then reverse each row. In place.
+spiral-matrix|Track four walls.|Walk with a visited grid, turning when blocked.|Keep top, bottom, left, right and shrink after each side.
+first-missing-positive|The answer is between 1 and n+1.|Test 1, 2, 3… by scanning each time. O(n²)|Swap each x in 1..n to index x−1, then find the first mismatch. O(n)
+sort-colors|Only three values exist.|Use a general sort. O(n log n)|Dutch flag: low, mid, high pointers. One pass.
+next-permutation|Change the rightmost possible place.|Generate all permutations in order.|Find the last rise, swap with the next larger on the right, reverse the tail.
+find-all-numbers-disappeared-in-an-array|Indexes can act as a checklist.|Search for each of 1..n. O(n²)|Negate a[|x|−1] for each x; positive spots are missing.
+longest-common-prefix|Compare one column at a time.|Test every prefix of the first word on all words.|Walk character by character until any word differs.
+contains-duplicate|Have I seen it?|Compare every pair. O(n²)|Add to a set; a repeat means true. O(n)
+valid-anagram|Same letters, same counts.|Sort both and compare. O(n log n)|Count up with s, down with t; all must end at zero.
+two-sum|For x, you need target − x.|Try every pair. O(n²)|Hash map of value to index; check before storing. O(n)
+group-anagrams|Anagrams share a signature.|Compare each word with every group.|Map sorted word, or 26 counts, to a list.
+top-k-frequent-elements|A frequency is at most n.|Count, then sort by count. O(n log n)|Bucket by frequency and read from the top. O(n)
+longest-consecutive-sequence|Where does a run start?|Sort and scan. O(n log n)|Put in a set; count only from x when x−1 is absent. O(n)
+ransom-note|Each magazine letter is used once.|Delete each needed letter from the magazine string.|Count magazine letters, subtract for the note.
+isomorphic-strings|The mapping must work both ways.|Check every pair of positions agrees. O(n²)|Two maps, s→t and t→s, checked together.
+first-unique-character-in-a-string|Count first, decide later.|For each letter, search for another copy.|Count all, then return the first with count 1.
+intersection-of-two-arrays|Each value only once.|Check every pair.|Make a set of one, collect matches from the other.
+brick-wall|Cross where most gaps line up.|Try every x position across the wall.|Count gap positions in a map; answer is rows minus the maximum.
+sort-characters-by-frequency|Order by how often.|Find the next most frequent by rescanning.|Count, bucket by frequency, build from the top.
+valid-palindrome|Compare the two ends.|Clean the string, reverse, compare. O(n) space|Two pointers skipping non-alphanumerics. O(1) space
+reverse-string|Swap ends.|Copy backwards into a new array.|Swap l and r, move inward.
+two-sum-ii-input-array-is-sorted|Sorted tells you which way to move.|Try every pair. O(n²)|l and r: sum small, l++; sum big, r−−.
+3sum|Fix one number, then two sum.|Try every triple. O(n³)|Sort, fix i, two pointers, skip duplicates. O(n²)
+container-with-most-water|The shorter wall limits you.|Try every pair of walls. O(n²)|Start wide; move the shorter side. O(n)
+trapping-rain-water|Water depends on the smaller of two maxima.|For each bar, scan both sides. O(n²)|Two pointers with leftMax and rightMax; settle the smaller side.
+move-zeroes|Where should the next non-zero go?|Build a new array and copy back.|Write pointer: swap each non-zero into it.
+remove-duplicates-from-sorted-array|Duplicates sit together.|Delete each duplicate and shift.|Write only when the value differs from the last written.
+remove-element|Keep only what you want.|Delete each match and shift. O(n²)|Copy each non-match to a write pointer.
+merge-sorted-array|The free space is at the back.|Append, then sort.|Fill from the end with the larger of the two tails.
+squares-of-a-sorted-array|Largest squares are at the ends.|Square all, then sort.|Compare both ends and fill the result from the back.
+is-subsequence|Order matters, gaps are fine.|Generate all subsequences of t.|Advance in s only when characters match.
+3sum-closest|Track the best gap.|Try every triple. O(n³)|Sort, fix one, move two pointers toward target.
+4sum|3Sum with one more fixed number.|Try every four. O(n⁴)|Sort, two loops plus two pointers, skip duplicates. O(n³)
+boats-to-save-people|Pair heaviest with lightest.|Try all pairings.|Sort; if both ends fit, move both, else only the heavy one.
+rotate-array|Think of reversing.|Shift by one, k times. O(nk)|Reverse all, then the first k, then the rest.
+reverse-words-in-a-string|Words, not letters.|Split, then insert each word at the front.|Trim and split, then reverse the list.
+best-time-to-buy-and-sell-stock|Best buy is the cheapest day so far.|Try every buy and sell pair. O(n²)|Track the minimum and best profit. O(n)
+longest-substring-without-repeating-characters|Shrink when a letter repeats.|Check every substring.|Map last positions; jump left past the repeat.
+longest-repeating-character-replacement|Changes needed = length − top count.|Check every substring.|Grow window; if changes exceed k, slide left.
+permutation-in-string|Same counts, fixed length.|Generate all permutations.|Slide a window of len(s1) and compare counts.
+minimum-window-substring|Grow until valid, then shrink.|Check every substring.|Need-counts plus a matched counter; shrink while valid.
+sliding-window-maximum|Smaller, older values are useless.|Take the max of each window. O(nk)|Deque of indexes with decreasing values. O(n)
+maximum-average-subarray-i|Reuse the previous sum.|Add k items for every start. O(nk)|Add the new item, drop the old one. O(n)
+minimum-size-subarray-sum|All numbers are positive.|Sum every subarray. O(n²)|Grow; while sum ≥ target, record and shrink.
+fruit-into-baskets|Longest window with two types.|Check every start and end.|Count types; shrink while there are more than two.
+max-consecutive-ones-iii|At most k zeros inside.|Check every subarray.|Count zeros; move left while the count exceeds k.
+find-all-anagrams-in-a-string|Fixed window, compare counts.|Sort every substring of length len(p).|Slide the window, updating counts in and out.
+maximum-number-of-vowels-in-a-substring-of-given-length|Only two letters change per slide.|Count vowels in each window.|Add the incoming vowel, remove the outgoing one.
+grumpy-bookstore-owner|What does the technique rescue?|Try each start and recount everyone.|Base satisfied total plus the best window of rescued ones.
+subarray-product-less-than-k|Each right end adds several subarrays.|Multiply every subarray.|Shrink while product ≥ k; add r−l+1. Handle k ≤ 1.
+running-sum-of-1d-array|Keep a total.|Re-add from the start each time.|Add the previous result to the current item.
+find-pivot-index|Right = total − left − current.|Sum both sides at each index.|Get the total once, grow the left sum.
+range-sum-query-immutable|Many queries, no updates.|Loop over the range per query.|Precompute prefixes; subtract two.
+subarray-sum-equals-k|You need an earlier prefix of sum − k.|Sum every subarray. O(n²)|Map of prefix counts, starting with {0:1}. O(n)
+contiguous-array|Treat 0 as −1.|Count in every subarray.|Store the first index of each prefix sum.
+subarray-sums-divisible-by-k|Equal remainders subtract to a multiple.|Test every subarray.|Count prefix remainders; keep them non-negative.
+continuous-subarray-sum|Same remainder, at least two apart.|Test every subarray.|Map each remainder to its first index.
+range-sum-query-2d-immutable|Add and subtract rectangles.|Loop over the rectangle per query.|2D prefix: total − top − left + corner.
+corporate-flight-bookings|Mark only where a change starts and stops.|Add seats to every flight in each range.|Difference array, then a running sum.
+car-pooling|Track changes at stops.|Add riders to every point of each trip.|+riders at start, −riders at end; running load ≤ capacity.

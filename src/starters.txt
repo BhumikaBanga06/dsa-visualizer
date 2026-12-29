@@ -1,0 +1,66 @@
+product-of-array-except-self|vector<int> ans(n, 1); int left = 1;
+valid-sudoku|bool row[9][9] = {}, col[9][9] = {}, box[9][9] = {};
+majority-element|int cand = 0, count = 0;
+pascals-triangle|vector<vector<int>> t(n);
+missing-number|long long expected = 1LL * n * (n + 1) / 2;
+set-matrix-zeroes|bool firstRow = false, firstCol = false;
+rotate-image|for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++)
+spiral-matrix|int top = 0, bottom = m - 1, left = 0, right = n - 1;
+first-missing-positive|for (int i = 0; i < n; i++) while (/* a[i] belongs elsewhere */)
+sort-colors|int low = 0, mid = 0, high = n - 1;
+next-permutation|int i = n - 2; while (i >= 0 && a[i] >= a[i + 1]) i--;
+find-all-numbers-disappeared-in-an-array|for (int x : a) { int i = abs(x) - 1;
+longest-common-prefix|for (int i = 0; i < words[0].size(); i++)
+contains-duplicate|unordered_set<int> seen;
+valid-anagram|int count[26] = {};
+two-sum|unordered_map<int, int> seen; // value -> index
+group-anagrams|unordered_map<string, vector<string>> groups;
+top-k-frequent-elements|unordered_map<int, int> freq;
+longest-consecutive-sequence|unordered_set<int> s(a.begin(), a.end());
+ransom-note|int have[26] = {};
+isomorphic-strings|unordered_map<char, char> st, ts;
+first-unique-character-in-a-string|unordered_map<char, int> freq;
+intersection-of-two-arrays|unordered_set<int> first(a.begin(), a.end());
+brick-wall|unordered_map<long long, int> gaps;
+sort-characters-by-frequency|vector<string> bucket(s.size() + 1);
+valid-palindrome|int l = 0, r = s.size() - 1;
+reverse-string|int l = 0, r = s.size() - 1;
+two-sum-ii-input-array-is-sorted|int l = 0, r = n - 1;
+3sum|sort(a.begin(), a.end());
+container-with-most-water|int l = 0, r = n - 1, best = 0;
+trapping-rain-water|int l = 0, r = n - 1, leftMax = 0, rightMax = 0;
+move-zeroes|int write = 0;
+remove-duplicates-from-sorted-array|int write = 1;
+remove-element|int write = 0;
+merge-sorted-array|int i = m - 1, j = n - 1, k = m + n - 1;
+squares-of-a-sorted-array|vector<int> ans(n); int l = 0, r = n - 1;
+is-subsequence|int i = 0; for (char c : t)
+3sum-closest|sort(a.begin(), a.end()); int best = a[0] + a[1] + a[2];
+4sum|sort(a.begin(), a.end()); long long sum;
+boats-to-save-people|sort(p.begin(), p.end()); int l = 0, r = n - 1;
+rotate-array|k %= n;
+reverse-words-in-a-string|stringstream in(s); string word;
+best-time-to-buy-and-sell-stock|int cheapest = INT_MAX, best = 0;
+longest-substring-without-repeating-characters|unordered_map<char, int> last; int l = 0;
+longest-repeating-character-replacement|int count[26] = {}, l = 0, top = 0;
+permutation-in-string|int need[26] = {}, window[26] = {};
+minimum-window-substring|unordered_map<char, int> need; int l = 0, missing = t.size();
+sliding-window-maximum|deque<int> q; // indexes
+maximum-average-subarray-i|double sum = 0;
+minimum-size-subarray-sum|int l = 0, sum = 0, best = INT_MAX;
+fruit-into-baskets|unordered_map<int, int> basket; int l = 0;
+max-consecutive-ones-iii|int l = 0, zeros = 0;
+find-all-anagrams-in-a-string|vector<int> need(26), window(26);
+maximum-number-of-vowels-in-a-substring-of-given-length|int count = 0, best = 0;
+grumpy-bookstore-owner|int base = 0, extra = 0, best = 0;
+subarray-product-less-than-k|if (k <= 1) return 0;
+running-sum-of-1d-array|for (int i = 1; i < n; i++)
+find-pivot-index|int total = accumulate(a.begin(), a.end(), 0), left = 0;
+range-sum-query-immutable|vector<int> pre(n + 1, 0);
+subarray-sum-equals-k|unordered_map<int, int> seen{{0, 1}};
+contiguous-array|unordered_map<int, int> first{{0, -1}};
+subarray-sums-divisible-by-k|vector<int> count(k, 0); count[0] = 1;
+continuous-subarray-sum|unordered_map<int, int> first{{0, -1}};
+range-sum-query-2d-immutable|vector<vector<int>> pre(m + 1, vector<int>(n + 1));
+corporate-flight-bookings|vector<int> diff(n + 1, 0);
+car-pooling|int diff[1001] = {};
